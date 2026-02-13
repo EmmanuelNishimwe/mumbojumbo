@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Translation</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+</head>
+<style>
+.main{
+    width:100vw; 
+    height: 100vh; 
+    position:absolute; 
+    left: 0; 
+    top: 0;
+    background-color: rgba(31, 31, 31);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    align-items: center;
+    justify-content: center;
+}
+    
+.section {
+    display: flex;
+    width: 45%;
+    height: 250px; 
+    position: relative; 
+    justify-content: space-between;
+    align-items: center; 
+    justify-items: center;
+    
+    }
+
+.section  > * {
+    width: 45.57%;
+    height: 100%;
+
+    border-radius:0.7rem;
+    overflow: hidden;
+    text-wrap: inherit;
+    padding: 6px;
+    word-wrap: normal;
+    font-family: "Roboto", sans-serif, 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: larger;
+   
+}
+.Navsection{
+    width: 45%; 
+    display: flex;
+    
+    justify-content: space-between;
+    
+    
+
+}
+
+.Navsection > div {
+    width: 45.57%;
+    border: 1px rgba(83, 86, 90) solid;
+    color: rgba(128, 161, 209);
+    height: 2.5rem;
+    
+    padding: 0px 0px 0px 12px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+        font-family: "Roboto", sans-serif, 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+
+}
+.Output{color: rgba(158, 158, 158); background-color: rgba(48, 49, 52);}
+.Swap{position: absolute; transform: translate(-50%); left: 50%; background-color: none; border: none; background: none; margin-top: 10px;} 
+.input{border:none; background: none; background-color: none; color:rgba(117, 117, 117); resize: none;}
+.input:focus {border: none; outline: none;}
+</style>
+<body>
+    <main class="main">
+        <nav class="Navsection">
+            <div><p id="Inputhead">Mumbo-jumbo</p><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#89ade1"><path d="M480-360 280-560h400L480-360Z"/></svg></div>
+            <button class="Swap" id="Swap"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#9e9e9e"><path d="M280-120 80-320l200-200 57 56-104 104h607v80H233l104 104-57 56Zm400-320-57-56 104-104H120v-80h607L623-784l57-56 200 200-200 200Z"/></svg></button>
+            <div><p id="Outputhead">English</p><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#89ade1"><path d="M480-360 280-560h400L480-360Z"/></svg></div>
+        </nav>
+        <section class="section"><textarea  class="input" id="Input" type="text"></textarea>
+        <p class="Output" id="Output"></p>
+        </section>
+
+        
+    </main>
+    <script>
+        const Input = document.getElementById('Input')
+        const Output = document.getElementById('Output')
+        const Inputhead = document.getElementById('Inputhead')
+        const Outputhead = document.getElementById('Outputhead')
+        const Swap = document.getElementById('Swap')
+
+        const Constitution = [["pickle","fuck"],["picklitically","fuckally"],["potatoes","bitches"],["potatoes",'bitch'],["hamburger","shit"],["hamburgers","shits"],["limp berry","whore"],["limp berries","whores"],["chum","nigga"],["chums","niggas"],["chumer","nigger"],["chumers","niggers"],["wonky","dipshit"],["wonkies","dipshits"],["lamb","pussy"],["lambs","pussies"],["rizzler","dick"],["rizzlers","dicks"]]
+
+        var RI = [0,1]
+        function textSwap(){
+             RI.push(RI.shift())
+             const language = [Input.value, Output.innerText]
+             const languagename = [Inputhead.innerText, Outputhead.innerText]
+
+             Input.value = language[RI[0]]
+             Output.textContent = language[RI[1]] 
+
+            Inputhead.textContent = languagename[RI[0]]
+            Outputhead.textContent = languagename[RI[1]]
+
+        }
+
+
+        function myFunction() {
+  // Get the text field
+  var copyText = document.getElementById("myInput");
+
+  // Select the text field
+  copyText.select();
+  copyText.setSelectionRange(0, 99999); // For mobile devices
+
+   // Copy the text inside the text field
+  navigator.clipboard.writeText(copyText.value);
+
+  // Alert the copied text
+  alert("Copied the text: " + copyText.value);
+}
+        
+        function textChange(){
+            let text = Input.value.toLowerCase();
+            for (let word of Constitution){ 
+                    text = text.replaceAll(word[RI[0]],word[RI[1]])
+                    Output.innerText = text
+                    console.log(`this is on: ${RI}..${text}`)        
+            } 
+        }
+        Swap.addEventListener("click", () => {textSwap()})
+        Input.addEventListener("input", (event) => {textChange(event)})   
+    </script>
+</body>
+</html>
